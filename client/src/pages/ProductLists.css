@@ -1,48 +1,75 @@
-.grid-container {
-  display: grid;
-  gap: 1rem;
-  padding: 1rem;
-
-  /* Default: Mobile (1 product per row) */
-  grid-template-columns: repeat(1, 1fr);
+.product-page {
+  width: 90%;
+  margin: auto;
 }
 
-/* Tablet: 2 products per row */
-@media (min-width: 600px) {
-  .grid-container {
-    grid-template-columns: repeat(2, 1fr);
-  }
+/* Search Bar */
+.search-input {
+  width: 100%;
+  padding: 12px;
+  margin: 15px 0;
+  border: 1px solid #bbb;
+  border-radius: 10px;
+  font-size: 16px;
 }
 
-/* Laptop/Desktop: 4 products per row */
-@media (min-width: 1024px) {
-  .grid-container {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
-
-.filters {
+/* Filter Buttons */
+.filter-buttons {
   display: flex;
-  gap: 1rem;
-  margin-bottom: 1rem;
-  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
 }
 
-.filters input,
-.filters select {
-  padding: 0.5rem;
-  font-size: 1rem;
-}
-
-.filters button {
-  padding: 0.5rem 1rem;
-  background: #007bff;
-  color: white;
+.filter-buttons button {
+  padding: 10px 15px;
+  border-radius: 8px;
   border: none;
+  background: #eee;
+  font-size: 15px;
   cursor: pointer;
-  border-radius: 4px;
+  transition: 0.3s;
 }
 
-.filters button:hover {
-  background: #0056b3;
+.filter-buttons button:hover {
+  background: #ddd;
+}
+
+/* Product Grid */
+.products-grid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  align-items: start;
+}
+
+.product-card {
+  padding: 15px;
+  border-radius: 10px;
+  background: #fafafa;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: 0.3s;
+  text-align: center;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+}
+
+.product-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.product-card h3 {
+  margin: 10px 0 5px;
+  font-size: 18px;
+}
+
+.product-card p {
+  font-size: 16px;
+  font-weight: bold;
+  color: #444;
 }

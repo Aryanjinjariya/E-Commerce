@@ -1,0 +1,86 @@
+/* =========================== */
+/*       TESTIMONIALS AREA     */
+/* =========================== */
+
+.testimonials {
+  padding: 60px 20px;
+  text-align: center;
+  background: #fafafa;
+  margin-top: auto;
+
+}
+
+.testimonials h2 {
+  font-size: 32px;
+  margin-bottom: 35px;
+  font-weight: 700;
+  color: #222;
+}
+
+/* Testimonials Container */
+.testimonial-list {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+/* Card */
+.testimonial-card {
+  width: 300px;
+  background: #fff;
+  padding: 25px;
+  border-radius: 16px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+  transition: 0.3s ease;
+  position: relative;
+}
+
+.testimonial-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+}
+
+/* Quote Icon */
+.quote-icon {
+  font-size: 35px;
+  color: #ff5e62;
+  position: absolute;
+  top: -15px;
+  left: 20px;
+}
+
+/* Review Text */
+.review-text {
+  font-size: 15px;
+  color: #444;
+  margin: 20px 0;
+  line-height: 1.5;
+}
+
+/* Name */
+.user-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #222;
+}
+
+/* =========================== */
+/*       RESPONSIVE DESIGN     */
+/* =========================== */
+
+@media (max-width: 768px) {
+  .testimonial-card {
+    width: 90%;
+  }
+}
+
+@media (max-width: 480px) {
+  .testimonials h2 {
+    font-size: 26px;
+  }
+
+  .review-text {
+    font-size: 14px;
+  }
+}

@@ -1,0 +1,4 @@
+{
+    "mongoURI":"mongodb+srv://aryan123:Aryan@cluster0.lozfjf2.mongodb.net/?appName=Cluster0",
+     "jwtToken":"secretToken"
+}

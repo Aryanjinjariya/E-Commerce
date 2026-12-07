@@ -1,0 +1,46 @@
+.featured-container {
+    padding: 60px 20px;
+    text-align: center;
+    background: #f8f8f8;
+    margin-top: auto; 
+}
+
+.featured-title {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.featured-title::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: #ff5f5f;
+    margin: 10px auto 20px;
+    border-radius: 8px;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+    justify-items: center;
+}
+
+/* Show More / Less button */
+.show-more-btn {
+    padding: 12px 26px;
+    font-size: 16px;
+    border: 0;
+    background: #ff6b6b;
+    color: #fff;
+    border-radius: 28px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.show-more-btn:hover {
+    background: #ff4b4b;
+}

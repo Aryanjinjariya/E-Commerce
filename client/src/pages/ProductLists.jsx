@@ -1,95 +1,81 @@
+import axios from 'axios'
 import { useEffect, useState } from 'react'
-import Loader from '../components/Loader'
-import ProductCard from '../components/ProductCard'
-import './ProductLists.css'
 
-function ProductList() {
+const ProductList = () => {
 	const [products, setProducts] = useState([])
-	const [filteredProducts, setFilteredProducts] = useState([])
-	const [categories, setCategories] = useState([])
-	const [loading, setLoading] = useState(true)
+	const [filtered, setFiltered] = useState([])
 	const [search, setSearch] = useState('')
-	const [selectedCategory, setSelectedCategory] = useState('all')
+	const [category, setCategory] = useState('')
 
+	// Fetch products
 	useEffect(() => {
-		const fetchData = async () => {
-			try {
-				const [productRes, categoryRes] = await Promise.all([
-					fetch('https://fakestoreapi.com/products'),
-					fetch('https://fakestoreapi.com/products/categories')
-				])
-
-				const productsData = await productRes.json()
-				const categoriesData = await categoryRes.json()
-
-				setProducts(productsData)
-				setFilteredProducts(productsData)
-				setCategories(['all', ...categoriesData])
-			} catch (error) {
-				console.error('Error fetching data', error)
-			} finally {
-				setLoading(false)
-			}
-		}
-
-		fetchData()
+		axios
+			.get('http://localhost:5500/api/products')
+			.then(res => {
+				setProducts(res.data)
+				setFiltered(res.data)
+			})
+			.catch(err => console.log(err))
 	}, [])
 
+	// Search + Category Filter
 	useEffect(() => {
-		let temp = [...products]
+		let updated = [...products]
 
-		if (search) {
-			temp = temp.filter(p =>
-				p.title.toLowerCase().includes(search.toLowerCase())
+		// Apply search
+		if (search.trim() !== '') {
+			updated = updated.filter(p =>
+				p.name.toLowerCase().includes(search.toLowerCase())
 			)
 		}
 
-		if (selectedCategory !== 'all') {
-			temp = temp.filter(p => p.category === selectedCategory)
+		// Apply category filter
+		if (category !== '') {
+			updated = updated.filter(p => p.category === category)
 		}
 
-		setFilteredProducts(temp)
-	}, [search, selectedCategory, products])
-
-	if (loading) return <Loader />
+		setFiltered(updated)
+	}, [search, category, products])
 
 	return (
-		<div style={{ padding: '1rem' }}>
-			{/* Filters */}
-			<div className='filters'>
-				<input
-					type='text'
-					placeholder='Search products...'
-					value={search}
-					onChange={e => setSearch(e.target.value)}
-				/>
+		<div className='product-page'>
+			{/* Search Bar */}
+			<input
+				type='text'
+				placeholder='Search products...'
+				className='search-input'
+				value={search}
+				onChange={e => setSearch(e.target.value)}
+			/>
 
-				<select
-					value={selectedCategory}
-					onChange={e => setSelectedCategory(e.target.value)}
-				>
-					{categories.map(cat => (
-						<option key={cat} value={cat}>
-							{cat.toUpperCase()}
-						</option>
-					))}
-				</select>
-
-				<button
-					onClick={() => {
-						setSearch('')
-						setSelectedCategory('all')
-					}}
-				>
-					Reset
+			{/* Category Filter */}
+			<div className='filter-buttons'>
+				<button onClick={() => setCategory('')}>All</button>
+				<button onClick={() => setCategory('Fashion')}>Fashion</button>
+				<button onClick={() => setCategory('Home & Kitchen')}>
+					Home & Kitchen
 				</button>
+				<button onClick={() => setCategory('Beauty')}>Beauty</button>
+				<button onClick={() => setCategory('Electronics')}>Electronics</button>
 			</div>
 
-			{/* Product Cards */}
-			<div className='grid-container'>
-				{filteredProducts.map(product => (
-					<ProductCard key={product.id} product={product} />
-				))}
+			{/* Product Grid */}
+			<div className='products-grid'>
+				{filtered.length === 0 ? (
+					<p>No products found.</p>
+				) : (
+					filtered.map(product => (
+						<div
+							key={product._id}
+							className='product-card'
+							onClick={() => (window.location.href = `/product/${product._id}`)}
+						>
+							<img src={product.image} alt={product.name} />
+							<h3>{product.name}</h3>
+							<p>₹{product.price}</p>
+						</div>
+					))
+				)}
 			</div>
 		</div>
 	)

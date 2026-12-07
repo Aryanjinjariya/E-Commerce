@@ -1,0 +1,84 @@
+.ajio-filter-box {
+  width: 260px;
+  padding: 16px 12px;
+  border-right: 1px solid #e3e3e3;
+  background: #fff;
+  font-family: "Poppins", sans-serif;
+}
+
+.filter-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 15px;
+  letter-spacing: 0.3px;
+}
+
+.filter-section {
+  margin-bottom: 20px;
+}
+
+.filter-header {
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 0;
+}
+
+.filter-options {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.filter-options label {
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.scroll-box {
+  max-height: 120px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.scroll-box::-webkit-scrollbar {
+  width: 5px;
+}
+
+.scroll-box::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 10px;
+}
+
+.price-slider {
+  margin-top: 10px;
+}
+
+.price-slider input {
+  width: 100%;
+}
+
+.price-values {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 5px;
+  font-size: 14px;
+}
+
+.color-container {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.color-circle {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid #999;
+  cursor: pointer;
+}

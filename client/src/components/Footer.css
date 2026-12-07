@@ -1,0 +1,99 @@
+.footer {
+    background: #111;
+    color: #fff;
+    padding: 60px 8%;
+    font-family: 'Inter', sans-serif;
+}
+
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 60px;
+    flex-wrap: wrap;
+}
+
+/* BRAND SECTION */
+.footer-brand {
+    max-width: 260px;
+}
+
+.brand-icon {
+    font-size: 42px;
+    color: #ff9800;
+}
+
+.footer-brand h2 {
+    font-size: 26px;
+    margin: 10px 0 5px;
+}
+
+.footer-brand p {
+    opacity: 0.8;
+    font-size: 14px;
+}
+
+/* QUICK LINKS */
+.footer-links h4,
+.footer-social h4 {
+    margin-bottom: 15px;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.footer-links a {
+    display: block;
+    margin-bottom: 10px;
+    color: #ddd;
+    text-decoration: none;
+    transition: 0.3s;
+    font-size: 15px;
+}
+
+.footer-links a:hover {
+    color: #ff9800;
+    padding-left: 4px;
+}
+
+/* SOCIAL ICONS */
+.social-icons {
+    display: flex;
+    gap: 15px;
+    font-size: 22px;
+}
+
+.social-icons svg {
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.social-icons svg:hover {
+    color: #ff9800;
+    transform: scale(1.15);
+}
+
+/* SEPARATOR */
+footer hr {
+    border: none;
+    border-top: 1px solid #333;
+    margin: 35px 0;
+}
+
+/* BOTTOM TEXT */
+.footer-bottom {
+    text-align: center;
+    font-size: 14px;
+    opacity: 0.75;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .footer-top {
+        flex-direction: column;
+        gap: 40px;
+    }
+
+    .footer {
+        padding: 50px 6%;
+    }
+}

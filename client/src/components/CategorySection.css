@@ -1,0 +1,140 @@
+/* ============================= */
+/*      CATEGORY SECTION         */
+/* ============================= */
+
+.category-section {
+  width: 100%;
+  max-width: 1250px;
+  margin: 60px auto;
+  padding: 0 20px;
+  text-align: center;
+  margin-top: auto;
+}
+
+.category-section h2 {
+  font-size: 2.3rem;
+  font-weight: 800;
+  color: #222;
+  margin-bottom: 40px;
+  letter-spacing: -0.5px;
+}
+
+
+/* ============================= */
+/*            GRID               */
+/* ============================= */
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 30px;
+}
+
+
+/* ============================= */
+/*             CARD              */
+/* ============================= */
+
+.category-card {
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 22px;
+  padding: 35px 20px;
+  text-decoration: none;
+  color: #222;
+  border: 2px solid rgba(255, 123, 0, 0.2);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  backdrop-filter: blur(8px);
+  transition: all 0.35s ease;
+  cursor: pointer;
+}
+
+/* Hover Animation */
+.category-card:hover {
+  transform: translateY(-10px) scale(1.03);
+  background: #fff;
+  border-color: #ff7b00;
+  box-shadow: 0 12px 25px rgba(255, 123, 0, 0.25);
+}
+
+
+/* ============================= */
+/*             ICON              */
+/* ============================= */
+
+.category-icon-box {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  margin: 0 auto 18px;
+  background: linear-gradient(135deg, #ffe3c3, #ffc489);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.35s ease;
+}
+
+.category-card:hover .category-icon-box {
+  background: linear-gradient(135deg, #ff9d41, #ff7b00);
+  transform: rotate(10deg);
+}
+
+.category-icon {
+  font-size: 40px;
+  color: #ff7b00;
+  transition: all 0.3s ease-in-out;
+}
+
+.category-card:hover .category-icon {
+  color: #fff;
+}
+
+
+/* ============================= */
+/*            TITLE              */
+/* ============================= */
+
+.category-card h4 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  margin-top: 10px;
+}
+
+
+
+/* ============================= */
+/*     RESPONSIVE STYLING        */
+/* ============================= */
+
+@media (max-width: 768px) {
+  .category-section h2 {
+    font-size: 2rem;
+  }
+
+  .category-card {
+    padding: 30px 15px;
+  }
+
+  .category-icon-box {
+    width: 75px;
+    height: 75px;
+  }
+
+  .category-icon {
+    font-size: 32px;
+  }
+}
+
+@media (max-width: 480px) {
+  .category-section h2 {
+    font-size: 1.8rem;
+  }
+
+  .category-grid {
+    gap: 22px;
+  }
+
+  .category-card {
+    padding: 25px 14px;
+  }
+}

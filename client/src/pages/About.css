@@ -1,0 +1,29 @@
+.about-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0d1117, #1e1e2f);
+  color: #ffffff;
+  padding: 3rem 1.5rem;
+  max-width: 900px;
+  margin: auto;
+  text-align: left;
+  line-height: 1.8;
+}
+
+.about-container h1 {
+  font-size: 2.5rem;
+  color: #60a5fa;
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.about-container p {
+  color: #d1d5db;
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+}
+
+@media (min-width: 768px) {
+  .about-container {
+    padding: 4rem;
+  }
+}

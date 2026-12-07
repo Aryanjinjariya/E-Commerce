@@ -1,0 +1,79 @@
+.checkout {
+	padding: 30px;
+	max-width: 1200px;
+	margin: auto;
+}
+
+.checkout-grid {
+	display: grid;
+	grid-template-columns: 2fr 1fr;
+	gap: 30px;
+}
+
+.left, .right {
+	background: #fff;
+	padding: 20px;
+	border-radius: 10px;
+	box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.address {
+	border: 1px solid #ddd;
+	padding: 10px;
+	margin-bottom: 10px;
+	cursor: pointer;
+	border-radius: 6px;
+}
+
+.address.active {
+	border: 2px solid black;
+}
+
+input {
+	width: 100%;
+	padding: 10px;
+	margin: 5px 0;
+	border: 1px solid #ccc;
+	border-radius: 6px;
+}
+
+button {
+	padding: 10px;
+	margin-top: 10px;
+	cursor: pointer;
+	border: none;
+	background: black;
+	color: white;
+	border-radius: 6px;
+}
+
+.item {
+	display: flex;
+	justify-content: space-between;
+	margin-bottom: 10px;
+}
+
+.price {
+	display: flex;
+	justify-content: space-between;
+	margin: 5px 0;
+}
+
+.discount {
+	color: green;
+}
+
+.coupon {
+	display: flex;
+	gap: 10px;
+	margin-top: 10px;
+}
+
+.payment {
+	margin-top: 15px;
+}
+
+.place-btn {
+	width: 100%;
+	font-size: 16px;
+}
