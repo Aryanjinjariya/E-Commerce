@@ -19,7 +19,7 @@ connectDB()
 // Allowed frontend origins
 const allowedOrigins = [
 	'http://localhost:5173',
-	'https://e-commerce-qnx9pwtn0-aryan-jinjariya-projects.vercel.app'
+	'https://e-commerce-cdzu.vercel.app/'
 ]
 
 // CORS configuration
