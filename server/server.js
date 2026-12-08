@@ -6,8 +6,6 @@ require('dotenv').config()
 
 const ProductRoute = require('./routes/AddProduct')
 const EditProductRoute = require('./routes/EditProduct')
-const multer = require('multer')
-const upload = multer()
 const UserRoute = require('./routes/User')
 const authRoute = require('./routes/auth')
 const cartRoute = require('./routes/cart')
@@ -15,21 +13,47 @@ const orderRoute = require('./routes/Order')
 
 const app = express()
 
-// ✅ Connect to MongoDB
+// Connect MongoDB
 connectDB()
 
-// ✅ Middleware
-app.use(cors())
-app.use(express.json()) // <-- IMPORTANT
-app.use(express.urlencoded({ extended: true })) //
+// Allowed frontend origins
+const allowedOrigins = [
+	'http://localhost:5173',
+	'https://e-commerce-qnx9pwtn0-aryan-jinjariya-projects.vercel.app'
+]
 
-// ✅ Serve uploads folder (so images are accessible)
+// CORS configuration
+app.use(
+	cors({
+		origin: (origin, callback) => {
+			if (!origin || allowedOrigins.includes(origin)) {
+				return callback(null, true)
+			}
+
+			return callback(new Error(`CORS blocked origin: ${origin}`))
+		},
+		credentials: true,
+		methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+		allowedHeaders: ['Content-Type', 'Authorization', 'x-auth-token']
+	})
+)
+
+// Body parser
+app.use(express.json())
+app.use(express.urlencoded({ extended: true }))
+
+// Serve uploaded product images
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')))
 
-// ✅ Test route
-app.get('/', (req, res) => res.send('API is running'))
+// API health check
+app.get('/', (req, res) => {
+	res.status(200).json({
+		success: true,
+		message: 'E-Commerce API is running'
+	})
+})
 
-// ✅ Define routes
+// API routes
 app.use('/api/products', ProductRoute)
 app.use('/api/editproduct', EditProductRoute)
 app.use('/api/users', UserRoute)
@@ -44,6 +68,34 @@ app.use('/api/adminorder', require('./routes/adminOrder'))
 app.use('/api/adminproducts', require('./routes/adminProduct'))
 app.use('/api/adminstate', require('./routes/AdminState'))
 
-// ✅ Start Server
+// Handle unknown API routes
+app.use('/api', (req, res) => {
+	res.status(404).json({
+		success: false,
+		message: 'API route not found'
+	})
+})
+
+// Global error handler
+app.use((err, req, res, next) => {
+	console.error('Server Error:', err.message)
+
+	if (err.message.startsWith('CORS blocked origin:')) {
+		return res.status(403).json({
+			success: false,
+			message: 'Origin not allowed by CORS'
+		})
+	}
+
+	res.status(500).json({
+		success: false,
+		message: 'Internal server error'
+	})
+})
+
+// Start server
 const PORT = process.env.PORT || 5500
-app.listen(PORT, () => console.log(`Server started on port ${PORT}`))
+
+app.listen(PORT, () => {
+	console.log(`E-Commerce server running on port ${PORT}`)
+})
