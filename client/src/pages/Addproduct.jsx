@@ -1,7 +1,7 @@
 import axios from 'axios'
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import './Addproduct.css'
+import './AddProduct.css'
 
 const AddProduct = () => {
 	const [product, setProduct] = useState({
